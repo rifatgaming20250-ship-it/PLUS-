@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "A pinned Forex or Crypto trading pair saved to the user's cloud watchlist.",
+      "type": "object",
+      "properties": {
+        "symbol": { "type": "string", "description": "Canonical symbol ID (e.g. BTCUSDT, EURUSD)." },
+        "displayName": { "type": "string", "description": "Human-readable pair label (e.g. BTC/USD, EUR/USD)." },
+        "marketType": { "type": "string", "enum": ["CRYPTO", "FOREX"] },
+        "notes": { "type": "string", "description": "Optional trader note about key levels." },
+        "pinned": { "type": "boolean", "description": "Whether the pair is pinned at top of watchlist." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["symbol", "displayName", "marketType", "pinned", "createdAt", "updatedAt"]
+    },
+    "SavedSignal": {
+      "title": "SavedSignal",
+      "description": "A live quantitative trading signal bookmarked by the user for tracking and review.",
+      "type": "object",
+      "properties": {
+        "symbol": { "type": "string" },
+        "displayName": { "type": "string" },
+        "marketType": { "type": "string", "enum": ["CRYPTO", "FOREX"] },
+        "direction": { "type": "string", "enum": ["STRONG_BUY", "BUY", "NEUTRAL", "SELL", "STRONG_SELL"] },
+        "timeframe": { "type": "string", "enum": ["15m", "1h", "4h", "1d"] },
+        "entryPrice": { "type": "number" },
+        "stopLoss": { "type": "number" },
+        "takeProfit1": { "type": "number" },
+        "takeProfit2": { "type": "number" },
+        "confidence": { "type": "integer" },
+        "riskReward": { "type": "number" },
+        "status": { "type": "string", "enum": ["ACTIVE", "HIT_TP", "HIT_SL", "CLOSED"] },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "symbol", "displayName", "marketType", "direction", "timeframe",
+        "entryPrice", "stopLoss", "takeProfit1", "takeProfit2",
+        "confidence", "riskReward", "status", "summary", "createdAt", "updatedAt"
+      ]
+    },
+    "AlertRule": {
+      "title": "AlertRule",
+      "description": "A custom price threshold or trading signal alert configured by the user.",
+      "type": "object",
+      "properties": {
+        "symbol": { "type": "string" },
+        "displayName": { "type": "string" },
+        "marketType": { "type": "string", "enum": ["CRYPTO", "FOREX"] },
+        "condition": { "type": "string", "enum": ["PRICE_ABOVE", "PRICE_BELOW", "SIGNAL_BUY", "SIGNAL_SELL"] },
+        "targetPrice": { "type": "number" },
+        "minConfidence": { "type": "integer" },
+        "enabled": { "type": "boolean" },
+        "triggered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "symbol", "displayName", "marketType", "condition", "targetPrice",
+        "minConfidence", "enabled", "triggered", "createdAt", "updatedAt"
+      ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Cloud-synced dashboard, notification, and indicator settings.",
+      "type": "object",
+      "properties": {
+        "darkMode": { "type": "boolean" },
+        "pushNotificationsEnabled": { "type": "boolean" },
+        "defaultTimeframe": { "type": "string", "enum": ["15m", "1h", "4h", "1d"] },
+        "minSignalConfidence": { "type": "integer" },
+        "autoRefreshSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "darkMode", "pushNotificationsEnabled", "defaultTimeframe",
+        "minSignalConfidence", "autoRefreshSeconds", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/watchlist/{pairId}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "User's private cloud-synced watchlist of Forex and Crypto pairs."
+    },
+    "/users/{userId}/saved_signals/{signalId}": {
+      "schema": { "$ref": "#/entities/SavedSignal" },
+      "description": "User's private journal of bookmarked live trading signals."
+    },
+    "/users/{userId}/alert_rules/{ruleId}": {
+      "schema": { "$ref": "#/entities/AlertRule" },
+      "description": "User's private price and signal alert rules."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "User's private trading terminal settings document (doc ID: settings)."
+    }
+  }
+}

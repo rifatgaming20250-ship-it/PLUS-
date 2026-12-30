@@ -1,0 +1,6 @@
+{
+  "name": "PulseFX",
+  "description": "Live Forex and Crypto trading signals with real-time charts, advanced technical indicators, push alerts, and secure Google authentication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

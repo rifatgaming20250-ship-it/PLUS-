@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">PulseFX</string>
+    <string name="tagline">Live Forex &amp; Crypto Signal Terminal</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="nav_signals">Signals</string>
+    <string name="nav_charts">Charts</string>
+    <string name="nav_watchlist">Watchlist</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_settings">Account</string>
+    <string name="notif_channel_name">Live Trading Signals</string>
+    <string name="notif_channel_desc">Real-time Forex and Crypto signal alerts and price triggers</string>
+    <string name="risk_disclaimer">Signals are generated mathematically from live public market data and technical indicators for informational purposes only. Trading Forex and Crypto involves substantial risk of loss.</string>
+</resources>
